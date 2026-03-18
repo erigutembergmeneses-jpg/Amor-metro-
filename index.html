@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amorômetro 💘 - Descubra se você está amando</title>
+    <link rel="stylesheet" href="css/estilo.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Cabeçalho com efeito de brilho -->
+        <header class="cabecalho">
+            <h1 class="titulo-principal">
+                <span class="coracao-pulsante">❤️</span> 
+                Amorômetro 
+                <span class="coracao-pulsante">❤️</span>
+            </h1>
+            <p class="subtitulo">A equação matemática do seu coração</p>
+        </header>
+
+        <!-- Fórmula em destaque -->
+        <div class="formula-destaque">
+            <p class="formula">❤️ = <span class="variavel">(P + S + C)</span> × <span class="variavel">T²</span></p>
+            <div class="legenda-formula">
+                <span><strong>P</strong> = Pensamentos</span>
+                <span><strong>S</strong> = Sintomas</span>
+                <span><strong>C</strong> = Conexão</span>
+                <span><strong>T</strong> = Tempo (meses)</span>
+            </div>
+        </div>
+
+        <!-- Área principal de cálculo -->
+        <main class="calculadora">
+            <!-- Slider P - Pensamentos -->
+            <div class="slider-container">
+                <div class="slider-header">
+                    <label for="pensamentos">💭 Pensamentos diários</label>
+                    <span id="valor-p" class="valor-slider">5</span>
+                </div>
+                <input type="range" id="pensamentos" class="slider" min="0" max="10" step="0.1" value="5">
+                <div class="slider-descricao">Com que frequência pensa nessa pessoa?</div>
+            </div>
+
+            <!-- Slider S - Sintomas -->
+            <div class="slider-container">
+                <div class="slider-header">
+                    <label for="sintomas">💓 Sintomas físicos</label>
+                    <span id="valor-s" class="valor-slider">5</span>
+                </div>
+                <input type="range" id="sintomas" class="slider" min="0" max="10" step="0.1" value="5">
+                <div class="slider-descricao">Borboletas no estômago, aceleração do coração?</div>
+            </div>
+
+            <!-- Slider C - Conexão -->
+            <div class="slider-container">
+                <div class="slider-header">
+                    <label for="conexao">🔗 Conexão emocional</label>
+                    <span id="valor-c" class="valor-slider">5</span>
+                </div>
+                <input type="range" id="conexao" class="slider" min="0" max="10" step="0.1" value="5">
+                <div class="slider-descricao">Compatibilidade, afinidade, química?</div>
+            </div>
+
+            <!-- Slider T - Tempo -->
+            <div class="slider-container">
+                <div class="slider-header">
+                    <label for="tempo">⏱️ Tempo de convivência</label>
+                    <span id="valor-t" class="valor-slider">1</span>
+                </div>
+                <input type="range" id="tempo" class="slider" min="0" max="3" step="0.1" value="1">
+                <div class="slider-descricao">Em meses (limitado a 3 para não inflar o resultado)</div>
+            </div>
+
+            <!-- Botões de ação -->
+            <div class="botoes-acao">
+                <button id="calcular-btn" class="btn btn-primario">💘 CALCULAR MEU AMOR</button>
+                <button id="resetar-btn" class="btn btn-secundario">↺ Resetar</button>
+            </div>
+
+            <!-- Área de resultado -->
+            <div id="resultado-container" class="resultado-container">
+                <div class="resultado-card">
+                    <div class="resultado-header">
+                        <span class="resultado-titulo">RESULTADO</span>
+                        <span id="fechar-resultado" class="fechar-btn">✕</span>
+                    </div>
+                    
+                    <div class="resultado-corpo">
+                        <div id="icone-resultado" class="icone-resultado">❤️</div>
+                        
+                        <div class="equacao-visual">
+                            <p class="equacao-mostrar">
+                                ❤️ = (<span id="exibe-p">5</span> + <span id="exibe-s">5</span> + <span id="exibe-c">5</span>) × 
+                                <span id="exibe-t">1</span>² = <span id="exibe-resultado">15</span>
+                            </p>
+                        </div>
+                        
+                        <div id="mensagem-resultado" class="mensagem-resultado">
+                            <h3 id="titulo-mensagem">Afeto/atração inicial</h3>
+                            <p id="descricao-mensagem">Há uma centelha! Continue conhecendo melhor essa pessoa.</p>
+                        </div>
+                        
+                        <div class="barra-progresso-container">
+                            <div id="barra-progresso" class="barra-progresso" style="width: 30%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="resultado-footer">
+                        <button id="compartilhar-btn" class="btn btn-pequeno">📤 Compartilhar</button>
+                        <button id="outro-lado-btn" class="btn btn-pequeno">🔄 E o outro lado?</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Easter Egg (inicialmente oculto) -->
+            <div id="easter-egg" class="easter-egg">
+                <p>🤫 Psst... digite "ex-namorado" no console para uma surpresa!</p>
+            </div>
+        </main>
+
+        <!-- Frases românticas que mudam -->
+        <footer class="rodape">
+            <p id="frase-romantica" class="frase-romantica">"O amor é a poesia dos sentidos" - Honoré de Balzac</p>
+            <p class="copyright">© 2024 Amorômetro - Use com o coração ❤️</p>
+        </footer>
+    </div>
+
+    <!-- Elementos decorativos -->
+    <div class="coracoes-flutuantes">
+        <span>❤️</span><span>🧡</span><span>💛</span><span>💚</span><span>💙</span><span>💜</span><span>🖤</span><span>🤍</span>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
