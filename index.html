@@ -3,139 +3,201 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Amorômetro 💘 - Descubra se você está amando</title>
-    <link rel="stylesheet" href="css/estilo.css">
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;400;600&display=swap" rel="stylesheet">
+    <title>Amorômetro - A Equação do Amor</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: #333;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+        h1 { color: #d63384; margin-bottom: 0.5rem; }
+        .formula {
+            background: #fff0f6;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            color: #c2255c;
+        }
+        .slider-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        input[type="range"] {
+            width: 100%;
+            accent-color: #d63384;
+        }
+        .value-display {
+            float: right;
+            color: #d63384;
+            font-weight: bold;
+        }
+        button {
+            background: #d63384;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+            width: 100%;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: #a61e61;
+            transform: scale(1.02);
+        }
+        #result-area {
+            margin-top: 2rem;
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .score {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #d63384;
+        }
+        .interpretation {
+            margin-top: 1rem;
+            font-style: italic;
+            color: #555;
+        }
+        .audio-player {
+            margin-top: 20px;
+            width: 100%;
+        }
+        audio {
+            width: 100%;
+            border-radius: 10px;
+        }
+        .footer-note {
+            margin-top: 20px;
+            font-size: 0.8rem;
+            color: #777;
+        }
+    </style>
 </head>
 <body>
-    <div class="container">
-        <!-- Cabeçalho com efeito de brilho -->
-        <header class="cabecalho">
-            <h1 class="titulo-principal">
-                <span class="coracao-pulsante">❤️</span> 
-                Amorômetro 
-                <span class="coracao-pulsante">❤️</span>
-            </h1>
-            <p class="subtitulo">A equação matemática do seu coração</p>
-        </header>
 
-        <!-- Fórmula em destaque -->
-        <div class="formula-destaque">
-            <p class="formula">❤️ = <span class="variavel">(P + S + C)</span> × <span class="variavel">T²</span></p>
-            <div class="legenda-formula">
-                <span><strong>P</strong> = Pensamentos</span>
-                <span><strong>S</strong> = Sintomas</span>
-                <span><strong>C</strong> = Conexão</span>
-                <span><strong>T</strong> = Tempo (meses)</span>
-            </div>
+<div class="container">
+    <h1>❤️ Amorômetro</h1>
+    <p>A equação matemática do seu coração</p>
+
+    <div class="formula">
+        ❤️ = (P + S + C) × T²
+    </div>
+
+    <div class="slider-group">
+        <label>💭 Pensamentos (P) <span id="val-p" class="value-display">5</span></label>
+        <input type="range" id="p" min="0" max="10" value="5" oninput="updateVal('p')">
+    </div>
+
+    <div class="slider-group">
+        <label>💓 Sintomas (S) <span id="val-s" class="value-display">5</span></label>
+        <input type="range" id="s" min="0" max="10" value="5" oninput="updateVal('s')">
+    </div>
+
+    <div class="slider-group">
+        <label>🔗 Conexão (C) <span id="val-c" class="value-display">5</span></label>
+        <input type="range" id="c" min="0" max="10" value="5" oninput="updateVal('c')">
+    </div>
+
+    <div class="slider-group">
+        <label>⏱️ Tempo (T) em meses <span id="val-t" class="value-display">1</span></label>
+        <input type="range" id="t" min="0" max="3" step="0.1" value="1" oninput="updateVal('t')">
+    </div>
+
+    <button onclick="calculateLove()">💘 CALCULAR MEU AMOR</button>
+    <button onclick="resetForm()" style="background:#666; margin-top:10px;">↺ Resetar</button>
+
+    <div id="result-area">
+        <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+        <h3>RESULTADO:</h3>
+        <div class="score" id="score-display">0</div>
+        <div class="interpretation" id="interp-display"></div>
+        
+        <!-- PLAYER DE ÁUDIO ADICIONADO AQUI -->
+        <div class="audio-player">
+            <p style="font-size: 0.9rem; margin-bottom: 5px;">🎵 Ouça a "Equação do Amor":</p>
+            <audio controls>
+                <source src="https://archive.org/download/amorometro/equacao-do-amor.mp3" type="audio/mpeg">
+                Seu navegador não suporta o elemento de áudio.
+            </audio>
         </div>
+        <!-- FIM DO PLAYER DE ÁUDIO -->
 
-        <!-- Área principal de cálculo -->
-        <main class="calculadora">
-            <!-- Slider P - Pensamentos -->
-            <div class="slider-container">
-                <div class="slider-header">
-                    <label for="pensamentos">💭 Pensamentos diários</label>
-                    <span id="valor-p" class="valor-slider">5</span>
-                </div>
-                <input type="range" id="pensamentos" class="slider" min="0" max="10" step="0.1" value="5">
-                <div class="slider-descricao">Com que frequência pensa nessa pessoa?</div>
-            </div>
-
-            <!-- Slider S - Sintomas -->
-            <div class="slider-container">
-                <div class="slider-header">
-                    <label for="sintomas">💓 Sintomas físicos</label>
-                    <span id="valor-s" class="valor-slider">5</span>
-                </div>
-                <input type="range" id="sintomas" class="slider" min="0" max="10" step="0.1" value="5">
-                <div class="slider-descricao">Borboletas no estômago, aceleração do coração?</div>
-            </div>
-
-            <!-- Slider C - Conexão -->
-            <div class="slider-container">
-                <div class="slider-header">
-                    <label for="conexao">🔗 Conexão emocional</label>
-                    <span id="valor-c" class="valor-slider">5</span>
-                </div>
-                <input type="range" id="conexao" class="slider" min="0" max="10" step="0.1" value="5">
-                <div class="slider-descricao">Compatibilidade, afinidade, química?</div>
-            </div>
-
-            <!-- Slider T - Tempo -->
-            <div class="slider-container">
-                <div class="slider-header">
-                    <label for="tempo">⏱️ Tempo de convivência</label>
-                    <span id="valor-t" class="valor-slider">1</span>
-                </div>
-                <input type="range" id="tempo" class="slider" min="0" max="3" step="0.1" value="1">
-                <div class="slider-descricao">Em meses (limitado a 3 para não inflar o resultado)</div>
-            </div>
-
-            <!-- Botões de ação -->
-            <div class="botoes-acao">
-                <button id="calcular-btn" class="btn btn-primario">💘 CALCULAR MEU AMOR</button>
-                <button id="resetar-btn" class="btn btn-secundario">↺ Resetar</button>
-            </div>
-
-            <!-- Área de resultado -->
-            <div id="resultado-container" class="resultado-container">
-                <div class="resultado-card">
-                    <div class="resultado-header">
-                        <span class="resultado-titulo">RESULTADO</span>
-                        <span id="fechar-resultado" class="fechar-btn">✕</span>
-                    </div>
-                    
-                    <div class="resultado-corpo">
-                        <div id="icone-resultado" class="icone-resultado">❤️</div>
-                        
-                        <div class="equacao-visual">
-                            <p class="equacao-mostrar">
-                                ❤️ = (<span id="exibe-p">5</span> + <span id="exibe-s">5</span> + <span id="exibe-c">5</span>) × 
-                                <span id="exibe-t">1</span>² = <span id="exibe-resultado">15</span>
-                            </p>
-                        </div>
-                        
-                        <div id="mensagem-resultado" class="mensagem-resultado">
-                            <h3 id="titulo-mensagem">Afeto/atração inicial</h3>
-                            <p id="descricao-mensagem">Há uma centelha! Continue conhecendo melhor essa pessoa.</p>
-                        </div>
-                        
-                        <div class="barra-progresso-container">
-                            <div id="barra-progresso" class="barra-progresso" style="width: 30%;"></div>
-                        </div>
-                    </div>
-                    
-                    <div class="resultado-footer">
-                        <button id="compartilhar-btn" class="btn btn-pequeno">📤 Compartilhar</button>
-                        <button id="outro-lado-btn" class="btn btn-pequeno">🔄 E o outro lado?</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Easter Egg (inicialmente oculto) -->
-            <div id="easter-egg" class="easter-egg">
-                <p>🤫 Psst... digite "ex-namorado" no console para uma surpresa!</p>
-            </div>
-        </main>
-
-        <!-- Frases românticas que mudam -->
-        <footer class="rodape">
-            <p id="frase-romantica" class="frase-romantica">"O amor é a poesia dos sentidos" - Honoré de Balzac</p>
-            <p class="copyright">© 2024 Amorômetro - Use com o coração ❤️</p>
-        </footer>
+        <div class="footer-note">
+            <p>🤫 Psst... digite "ex-namorado" no console para uma surpresa!</p>
+            <p>❤️🧡💛💚💙💜🖤🤍</p>
+        </div>
     </div>
+</div>
 
-    <!-- Elementos decorativos -->
-    <div class="coracoes-flutuantes">
-        <span>❤️</span><span>🧡</span><span>💛</span><span>💚</span><span>💙</span><span>💜</span><span>🖤</span><span>🤍</span>
-    </div>
-<!-- Versão modificada para o Archive Internet -->
-<audio controls style="width: 100%;">
-    <!-- Use o link permanente do Archive.org -->
-    <source src="https://archive.org/download/equacao-do-amor-musica/equacao-do-amor.mp3" type="audio/mpeg">
-    Seu navegador não suporta áudio.
-</audio>
-    <script src="js/script.js"></script>
+<script>
+    function updateVal(id) {
+        document.getElementById('val-' + id).innerText = document.getElementById(id).value;
+    }
+
+    function calculateLove() {
+        const p = parseFloat(document.getElementById('p').value);
+        const s = parseFloat(document.getElementById('s').value);
+        const c = parseFloat(document.getElementById('c').value);
+        const t = parseFloat(document.getElementById('t').value);
+
+        const result = (p + s + c) * Math.pow(t, 2);
+        const finalScore = Math.min(Math.round(result), 100); // Limita a 100 para não quebrar a escala visual
+
+        document.getElementById('score-display').innerText = finalScore;
+        
+        let interp = "";
+        if (finalScore <= 20) interp = "Afeto/atração inicial. Há uma centelha!";
+        else if (finalScore <= 50) interp = "Paixão crescente. Os sentimentos estão se fortalecendo!";
+        else if (finalScore <= 80) interp = "Amor verdadeiro. A conexão é forte e promissora.";
+        else interp = "Alma gêmea! Parabéns, você encontrou uma pessoa especial!";
+
+        document.getElementById('interp-display').innerText = interp;
+        document.getElementById('result-area').style.display = 'block';
+    }
+
+    function resetForm() {
+        ['p', 's', 'c'].forEach(id => {
+            document.getElementById(id).value = 5;
+            document.getElementById('val-' + id).innerText = 5;
+        });
+        document.getElementById('t').value = 1;
+        document.getElementById('val-t').innerText = 1;
+        document.getElementById('result-area').style.display = 'none';
+    }
+
+    // Easter egg
+    console.log("%c Digite 'ex-namorado' aqui embaixo para uma surpresa...", "color: pink; font-size: 16px; font-weight: bold;");
+</script>
+
 </body>
 </html>
